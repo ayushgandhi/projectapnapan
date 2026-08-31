@@ -1,0 +1,718 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   APNApan Platform — Professional Design System
+   Inspired by UI/UX Pro Max: Enterprise SaaS + Bento Grid + Glassmorphism
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+  --brand-teal: #0d7377;
+  --brand-blue: #1a3558;
+  --brand-purple: #4a6fa5;
+  --brand-accent: #3b82f6;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-display: 'Inter', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+body {
+  @apply min-h-screen font-sans antialiased;
+  background-color: #0d1117;
+  color: #f1f5f9;
+}
+
+.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Container System */
+.container-wide {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.container-narrow {
+  @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.container-content {
+  @apply max-w-3xl mx-auto px-4 sm:px-6;
+}
+
+/* ============================================================
+   TYPOGRAPHY — Swiss Modernism 2.0
+   ============================================================ */
+
+.headline-hero {
+  @apply text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight;
+  letter-spacing: -0.03em;
+}
+
+.headline-section {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+.headline-card {
+  @apply text-xl sm:text-2xl font-bold leading-tight tracking-tight;
+}
+
+.subhead-hero {
+  @apply text-lg sm:text-xl lg:text-2xl leading-relaxed font-light;
+  opacity: 0.85;
+}
+
+.subhead-section {
+  @apply text-base sm:text-lg leading-relaxed;
+  opacity: 0.8;
+}
+
+.body-large {
+  @apply text-base sm:text-lg leading-relaxed;
+}
+
+.body-base {
+  @apply text-sm sm:text-base leading-relaxed;
+}
+
+.body-small {
+  @apply text-xs sm:text-sm leading-relaxed;
+}
+
+.label {
+  @apply text-xs font-semibold uppercase tracking-widest;
+}
+
+/* ============================================================
+   DESIGN SYSTEM COMPONENTS
+   ============================================================ */
+
+/* Glass Card */
+.glass-card {
+  @apply rounded-card border;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s var(--easing-smooth);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* Holographic Glass Card — futuristic variant */
+.glass-card-holo {
+  @apply rounded-card;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: all 0.4s var(--easing-smooth);
+}
+
+.glass-card-holo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 115, 119, 0.3),
+    rgba(59, 130, 246, 0.2),
+    rgba(74, 111, 165, 0.3),
+    rgba(13, 115, 119, 0.3)
+  );
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gradient-shift 6s ease infinite;
+  pointer-events: none;
+}
+
+.light .glass-card-holo {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.glass-card-holo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(13, 115, 119, 0.15);
+}
+
+/* Surface Card */
+.surface-card {
+  @apply rounded-card border shadow-elevation-1 transition-all duration-300;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.light .surface-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.light .surface-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+
+/* Glass Button */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer border-0;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1a3558, #0d7377);
+  @apply text-white shadow-elevation-2;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 53, 88, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  @apply border;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.light .btn-secondary {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.light .btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.btn-ghost:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.light .btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Pill Badge */
+.pill {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-xs font-semibold;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.02em;
+}
+
+.light .pill {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+/* ============================================================
+   LAYOUTS
+   ============================================================ */
+
+/* Bento Grid System — Apple/Linear inspired */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  grid-auto-rows: minmax(120px, auto);
+}
+
+.bento-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.bento-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.bento-col-span-2 {
+  grid-column: span 2;
+}
+
+.bento-row-span-2 {
+  grid-row: span 2;
+}
+
+.bento-full {
+  grid-column: 1 / -1;
+}
+
+/* Auto Grid */
+.grid-auto {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.grid-auto-wide {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+/* ============================================================
+   SECTION STYLES
+   ============================================================ */
+
+.section-pad {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+.section-pad-sm {
+  @apply py-10 sm:py-14 lg:py-16;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.light .divider {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes data-flow {
+  0% { opacity: 0; transform: translateY(20px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(20px, -50px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.9); }
+  75% { transform: translate(50px, 50px) scale(1.05); }
+}
+
+@keyframes letter-pop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === FUTURISTIC ANIMATIONS === */
+
+@keyframes morph-blob {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 50% 60% 30% 60% / 40% 50% 60% 50%; }
+  75% { border-radius: 60% 30% 50% 50% / 30% 60% 40% 70%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; filter: blur(60px); }
+  50% { opacity: 0.8; filter: blur(80px); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+
+@keyframes orbit-reverse {
+  0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  100% { transform: rotate(-360deg) translateX(60px) rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+@keyframes reveal-up {
+  0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes reveal-left {
+  0% { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reveal-right {
+  0% { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reveal-scale {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(13, 115, 119, 0.2); box-shadow: 0 0 20px rgba(13, 115, 119, 0.05); }
+  50% { border-color: rgba(13, 115, 119, 0.4); box-shadow: 0 0 30px rgba(13, 115, 119, 0.1); }
+}
+
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility Animation Classes */
+.animate-blob { animation: blob 7s infinite; }
+.animate-gradient-shift { background-size: 200% 200%; animation: gradient-shift 8s ease infinite; }
+.animate-letter-pop { display: inline-block; animation: letter-pop 0.5s ease-out forwards; }
+.animate-data-flow { animation: data-flow 3s ease-in-out infinite; }
+.animate-morph-blob { animation: morph-blob 12s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+.animate-orbit { animation: orbit 8s linear infinite; }
+.animate-orbit-reverse { animation: orbit-reverse 6s linear infinite; }
+.animate-scan-line { animation: scan-line 8s linear infinite; }
+.animate-grid-move { animation: grid-move 20s linear infinite; }
+.animate-reveal-up { animation: reveal-up 0.8s var(--easing-emphasized) forwards; }
+.animate-reveal-left { animation: reveal-left 0.8s var(--easing-emphasized) forwards; }
+.animate-reveal-right { animation: reveal-right 0.8s var(--easing-emphasized) forwards; }
+.animate-reveal-scale { animation: reveal-scale 0.8s var(--easing-emphasized) forwards; }
+.animate-border-glow { animation: border-glow 3s ease-in-out infinite; }
+.animate-shimmer-slide { animation: shimmer-slide 3s ease-in-out infinite; }
+
+/* Staggered Delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* ============================================================
+   GLASS EFFECTS
+   ============================================================ */
+
+.glass-deep {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-header {
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   FUTURISTIC EFFECTS
+   ============================================================ */
+
+/* Subtle grid overlay */
+.futuristic-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.light .futuristic-grid {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+}
+
+/* Glow text effect */
+.text-glow-teal {
+  text-shadow: 0 0 40px rgba(13, 115, 119, 0.3), 0 0 80px rgba(13, 115, 119, 0.1);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 40px rgba(59, 130, 246, 0.3), 0 0 80px rgba(59, 130, 246, 0.1);
+}
+
+/* Shimmer overlay on cards */
+.shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer-slide 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   DATA VISUALIZATION
+   ============================================================ */
+
+.stat-value {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-none;
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  @apply text-sm font-medium;
+  opacity: 0.7;
+}
+
+.progress-bar {
+  @apply h-2 rounded-full overflow-hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.light .progress-bar {
+  background: #e2e8f0;
+}
+
+.progress-fill {
+  @apply h-full rounded-full transition-all duration-1000;
+  background: linear-gradient(90deg, #1a3558, #0d7377);
+}
+
+/* Metric Cards */
+.metric-card {
+  @apply rounded-card p-5 border transition-all duration-300;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.light .metric-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+/* ============================================================
+   INTERACTIVE STATES
+   ============================================================ */
+
+/* Hover Lift Effect */
+.hover-lift {
+  transition: transform 0.3s var(--easing-spring), box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover Glow */
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+}
+
+/* Scale on hover */
+.hover-scale {
+  transition: transform 0.2s var(--easing-smooth);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .headline-hero { @apply text-4xl sm:text-5xl; }
+}
+
+@media (max-width: 640px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-grid-3 { grid-template-columns: 1fr; }
+  .bento-grid-2 { grid-template-columns: 1fr; }
+  .headline-hero { @apply text-3xl sm:text-4xl; }
+  .headline-section { @apply text-2xl sm:text-3xl; }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+/* Focus Ring */
+:where(a, button, input, select, textarea, [role='button']):focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   SELECT OVERRIDES
+   ============================================================ */
+
+select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.light select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}

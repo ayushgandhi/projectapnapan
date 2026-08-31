@@ -1,0 +1,12 @@
+/* ============================================================
+   LEGACY STYLES — Kept for compatibility
+   The new design system lives in src/index.css
+   ============================================================
+   This file is being deprecated. All new styles should be
+   added to src/index.css using the Design System components.
+   ============================================================ */
+
+/* Minimal reset to avoid conflicts with Tailwind */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
