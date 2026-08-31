@@ -57,7 +57,7 @@ const team = [
     name: 'Ipsita Gupta',
     role: 'Programme Strategy & Partnerships',
     bio: 'Ipsita leads programme strategy, implementation and partnerships. With 5 years in social impact consulting, research and programme design, she brings expertise in systems thinking, stakeholder engagement and translating evidence into practical interventions.',
-    img: 'ipsita.png',
+    img: 'ipsita.jpg',
     location: 'New Delhi, India',
     experienceYears: '5+ years',
     email: 'ipsita@projectapnapan.com',
@@ -141,9 +141,7 @@ const team = [
 ];
 
 const partners = [
-  { name: 'EduCare Foundation', role: 'Teacher training partner', impact: 'Teacher teams supported in inclusive practices.', img: 'educare.png', link: 'https://educare.org' },
-  { name: 'Global Learning Alliance', role: 'Research collaborator', impact: 'Published autonomy studies together.', img: 'globallearning.jpg', link: 'https://globallearning.org' },
-  { name: 'Bright Futures NGO', role: 'Community outreach', impact: 'Peer mentoring programs across partner schools.', img: 'brightfuture.png', link: 'https://brightfutures.org' },
+  
 ];
 
 const fallbackPublicResources = [
@@ -495,24 +493,6 @@ export default function Community() {
                   </div>
                   <p className="text-xs font-semibold text-brand-accent">View Full Profile →</p>
                 </button>
-              ))}
-            </div>
-          </Section>
-
-          {/* ============================================================
-              PARTNERS
-          ============================================================ */}
-          <Section>
-            <SectionHeader title="Partner Organizations" subtitle="Organizations we collaborate with to drive change" />
-            <div className="grid md:grid-cols-3 gap-6">
-              {partners.map((p) => (
-                <div key={p.name} className="glass-card p-6 text-center space-y-4 hover-lift">
-                  <img src={`/images/${p.img}`} alt={p.name} className="h-20 w-20 rounded-full object-cover border mx-auto" style={{ borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)' }} />
-                  <h3 className="font-semibold text-lg">{p.name}</h3>
-                  <p className="text-sm text-brand-blue font-semibold">{p.role}</p>
-                  <p className="body-small opacity-70">Impact: {p.impact}</p>
-                  <Button variant="primary" href={p.link} size="sm">Visit Website</Button>
-                </div>
               ))}
             </div>
           </Section>
