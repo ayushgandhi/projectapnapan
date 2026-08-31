@@ -108,7 +108,7 @@ const team = [
     slug: 'ayush-gandhi',
     name: 'Ayush Gandhi',
     role: 'Organisational Development & Growth',
-    bio: 'Ayush leads organisational development, finance, fundraising and people systems, bringing experience in building and scaling mission-driven organisations. ',
+    bio: 'Ayush leads organisational development, finance, fundraising and people systems, bringing experience in building and scaling mission-driven organisations. Ayush\'s Ed.M.(Education Leadership, Organization and Entrepreneurship) from Harvard Graduate School of Education in 2022-23 brought connects and structures to run our efforts as a coherent organization.',
     img: 'ayush.jpg',
     location: 'Boston, MA USA',
     experienceYears: '8+ years',
@@ -477,7 +477,7 @@ export default function Community() {
               TEAM
           ============================================================ */}
           <Section dark>
-            <SectionHeader title="Apnapan Team" subtitle="The people behind the mission" />
+            <SectionHeader title="Project Apnapan Team" subtitle="The people behind the mission" />
             <div className="grid md:grid-cols-3 gap-6">
               {team.map((member) => (
                 <button
